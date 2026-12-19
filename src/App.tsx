@@ -292,19 +292,40 @@ export default function App() {
               duration={900}
             />
           </p>
-          <a
-            href="https://github.com/smart-foundation/smart-protocol-official"
-            target="_blank"
-            rel="noreferrer"
-            onPointerEnter={() => {
-              S.burst = Math.max(S.burst, 0.75);
-              setCta((c) => c + 1);
-            }}
-            className="group pointer-events-auto mt-8 inline-flex w-fit items-center gap-5 rounded-full bg-[var(--ink)] py-4 pl-7 pr-6 text-[14px] text-[var(--bg)] transition-transform duration-500 hover:scale-[1.03] md:mt-10"
-          >
-            <Scramble text="smart-protocol-official" active={scene === 4} trigger={cta} delay={cta ? 0 : 800} duration={700} />
-            <span className="block h-2 w-2 rounded-full bg-[var(--bg)] transition-transform duration-500 group-hover:scale-[2.4]" />
-          </a>
+          <p className="mt-6 max-w-[26rem] text-[12px] leading-relaxed opacity-45 md:mt-8">
+            <Scramble
+              text="Released as v0.1.0. cargo add smart-protocol --git https://github.com/smart-foundation/smart-protocol-rs"
+              active={scene === 4}
+              delay={1100}
+              duration={1100}
+            />
+          </p>
+          <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-4 md:mt-10">
+            <a
+              href="https://github.com/smart-foundation/smart-protocol-official"
+              target="_blank"
+              rel="noreferrer"
+              onPointerEnter={() => {
+                S.burst = Math.max(S.burst, 0.75);
+                setCta((c) => c + 1);
+              }}
+              className="group inline-flex w-fit items-center gap-5 rounded-full bg-[var(--ink)] py-4 pl-7 pr-6 text-[14px] text-[var(--bg)] transition-transform duration-500 hover:scale-[1.03]"
+            >
+              <Scramble text="smart-protocol-official" active={scene === 4} trigger={cta} delay={cta ? 0 : 800} duration={700} />
+              <span className="block h-2 w-2 rounded-full bg-[var(--bg)] transition-transform duration-500 group-hover:scale-[2.4]" />
+            </a>
+            <a
+              href="https://github.com/smart-foundation/smart-protocol-rs/releases/tag/v0.1.0"
+              target="_blank"
+              rel="noreferrer"
+              onPointerEnter={() => {
+                S.burst = Math.max(S.burst, 0.6);
+              }}
+              className="inline-flex w-fit items-center gap-3 border-b border-white/25 pb-1 text-[13px] opacity-60 transition-opacity duration-500 hover:opacity-100"
+            >
+              <Scramble text="release v0.1.0" active={scene === 4} trigger={cta} delay={cta ? 0 : 950} duration={700} />
+            </a>
+          </div>
         </div>
       </Layer>
 
